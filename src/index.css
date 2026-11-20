@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    margin: 0;
+    background-color: #05070e;
+    color: #ffffff;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+.ambient-backdrop {
+  background-color: #05070e;
+  background-image:
+    radial-gradient(circle at 50% 15%, rgba(0, 210, 255, 0.2), transparent 55%),
+    radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.16), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    25px 25px,
+    25px 25px;
+}
+
+.glass-box {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-ring-glow {
+  background: linear-gradient(135deg, #22d3ee, #3b82f6, #34d399);
+  box-shadow:
+    0 0 28px rgba(0, 210, 255, 0.7),
+    inset 0 0 15px rgba(0, 210, 255, 0.4);
+  animation: ring-glow 2.5s ease-in-out infinite;
+}
+
+.headline-gradient {
+  color: transparent;
+  background: linear-gradient(90deg, #ffffff 0%, #cffafe 50%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.cta-glow-btn {
+  background: linear-gradient(90deg, #0088cc, #00d2ff, #0088cc) 0 0 / 200%;
+  border: 1px solid rgba(103, 232, 249, 0.7);
+  box-shadow: 0 0 25px rgba(0, 198, 255, 0.75);
+  animation: cta-bounce 1.5s ease-in-out infinite;
+  transition:
+    background-position 250ms ease,
+    box-shadow 200ms ease,
+    filter 200ms ease;
+}
+
+.cta-glow-btn:hover {
+  background-position: 100% 0;
+  box-shadow: 0 0 34px rgba(0, 210, 255, 0.92);
+  filter: brightness(1.06);
+}
+
+.cta-glow-btn:active {
+  transform: scale(0.985);
+}
+
+.progress-fill-gradient {
+  background: linear-gradient(90deg, #34d399, #fbbf24, #f43f5e);
+}
+
+@keyframes ring-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 28px rgba(0, 210, 255, 0.7),
+      inset 0 0 15px rgba(0, 210, 255, 0.4);
+  }
+  50% {
+    box-shadow:
+      0 0 38px rgba(16, 185, 129, 0.95),
+      inset 0 0 20px rgba(16, 185, 129, 0.6);
+  }
+}
+
+@keyframes cta-bounce {
+  0%,
+  100% {
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    transform: translateY(-12%);
+  }
+  50% {
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-ring-glow,
+  .cta-glow-btn {
+    animation: none;
+  }
+}
+
+@media (max-height: 700px) {
+  .profile-ring-responsive {
+    width: 90px;
+    height: 90px;
+  }
+  .stats-grid-responsive {
+    margin-top: 10px;
+  }
+  .feature-box-responsive {
+    margin-top: 9px;
+    padding: 8px 12px;
+  }
+  .feature-box-responsive p {
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+  .cta-btn-responsive {
+    margin-top: 11px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .secondary-link-responsive {
+    margin-top: 8px;
+  }
+}
